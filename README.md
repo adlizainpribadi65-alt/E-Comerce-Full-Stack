@@ -1,6 +1,6 @@
-# ✦ Lumiere E-Commerce Full Stack
+# ✦ A'dosy Shop — E-Commerce Full Stack
 
-Aplikasi e-commerce modern full-stack berbasis **Python + SQLite + Vanilla JS** dengan desain glassmorphism dark mode kekinian.
+Aplikasi e-commerce modern full-stack berbasis **Python + SQLite + Vanilla JS** dengan desain glassmorphism dark mode kekinian dan fitur lengkap siap pakai.
 
 ## 🚀 Cara Menjalankan
 
@@ -11,11 +11,10 @@ Aplikasi e-commerce modern full-stack berbasis **Python + SQLite + Vanilla JS** 
 ### Langkah
 
 ```bash
-# Clone repo
-git clone https://github.com/adlizainpribadi65-alt/E-Comerce-Full-Stack.git
+# Masuk ke direktori proyek
 cd E-Comerce-Full-Stack
 
-# Jalankan server (database & seed data dibuat otomatis)
+# Jalankan server (database dibuat otomatis dengan 0 produk awal)
 python server.py
 ```
 
@@ -27,7 +26,7 @@ Buka browser → **http://localhost:7891**
 
 | Peran | Email | Password |
 |-------|-------|----------|
-| Admin | `admin@lumiere.id` | `admin123` |
+| Admin | `admin@adosyshop.com` | `admin123` |
 | Customer | `raka@gmail.com` | `user123` |
 | Customer | `sinta@gmail.com` | `user123` |
 
@@ -35,28 +34,27 @@ Buka browser → **http://localhost:7891**
 
 ## ✅ Fitur Lengkap
 
-- 🔐 **Login & Registrasi** — Auth berbasis session cookie dengan password hashing PBKDF2
-- 🛍️ **Katalog Produk** — Filter kategori, pencarian real-time, sorting multi-kriteria
-- 🔍 **Detail Produk** — Galeri, varian, jumlah, quick-add ke keranjang
-- 🛒 **Keranjang Belanja** — Slide drawer, update quantity, hapus item
-- 💳 **Checkout** — Pilihan ongkir, 8 metode pembayaran, kode promo
-- 🎁 **Kode Promo** — `KEKINIAN10`, `LUMIERE50K`, `NEWUSER20`, `GRATIS ONGKIR`
-- 📦 **Riwayat Pesanan** — Filter per status, detail lengkap per order
-- ⚙️ **Dashboard Admin**
+- 🔐 **Login, Registrasi & Profil** — Auth berbasis session cookie dengan password hashing PBKDF2 + edit profil tersimpan ke database
+- 🛍️ **Katalog Produk & Kategori** — Filter kategori, pencarian real-time, sorting multi-kriteria, dan empty state siap produksi
+- ❤️ **Wishlist / Favorit** — Simpan produk favorit ke daftar keinginan dengan badge notifikasi
+- 🎟️ **Voucher & Promo Center** — `ADOSY10`, `ADOSY50K`, `NEWUSER20`, `GRATIS ONGKIR` dengan salin kode 1-klik
+- 🚚 **Lacak Pesanan (Order Tracking)** — Pelacakan status pesanan real-time via kode order (`ADS-...`) dengan timeline visual
+- 🛒 **Keranjang Belanja & Checkout** — Slide drawer, pilihan ongkir, 8 metode pembayaran, kode promo
+- 💬 **Customer Support 24/7 & FAQ** — Floating WhatsApp CS & bagian Tanya Jawab (FAQ) + Newsletter
+- ⚙️ **Dashboard Admin Lengkap**
   - 📊 Statistik revenue, order, pelanggan, produk
-  - 🛍️ CRUD produk dengan manajemen stok
-  - 📋 Semua pesanan + ubah status
-  - 👥 Data pelanggan lengkap
-  - 📈 Laporan penjualan harian & per kategori
+  - 🛍️ CRUD produk dengan fitur *Isi Contoh Cepat*
+  - 📋 Manajemen pesanan + ubah status
+  - 👥 Data pelanggan & Laporan penjualan harian/kategori
 
 ---
 
 ## 🏗️ Struktur Project
 
 ```
-lumiere-commerce/
+E-Comerce-Full-Stack/
 ├── server.py        ← Backend HTTP server (Python stdlib)
-├── db.py            ← SQLite schema + seed data otomatis
+├── db.py            ← SQLite schema + seed akun demo (0 produk awal)
 ├── .gitignore
 ├── README.md
 └── static/

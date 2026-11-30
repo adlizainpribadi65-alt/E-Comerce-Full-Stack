@@ -3,45 +3,83 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Lumiere — Modern Commerce</title>
+<title>A'dosy Shop — Modern E-Commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 /* ═══════════════════════════════════════════════════════════════
    RESET & DESIGN TOKENS
 ═══════════════════════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0f;
-  --bg2:#111118;
-  --bg3:#16161f;
-  --surface:rgba(255,255,255,.04);
-  --surface-hover:rgba(255,255,255,.08);
+  --bg:#07070c;
+  --bg2:#0d0d14;
+  --bg3:rgba(20,20,30,.75);
+  --surface:rgba(255,255,255,.045);
+  --surface-hover:rgba(255,255,255,.085);
   --border:rgba(255,255,255,.08);
   --border-bright:rgba(255,255,255,.18);
-  --text:#f0f0f8;
-  --text2:#9898b0;
-  --text3:#5a5a72;
+  --text:#f4f4fa;
+  --text2:#9ca0b8;
+  --text3:#60647e;
   --accent:#7c5cfc;
-  --accent2:#9d7fff;
+  --accent2:#a48bff;
   --accent-glow:rgba(124,92,252,.35);
   --pink:#f06292;
   --cyan:#38bdf8;
   --green:#4ade80;
   --yellow:#facc15;
   --red:#f87171;
-  --radius:16px;
-  --radius-sm:10px;
-  --radius-lg:24px;
-  --shadow:0 8px 32px rgba(0,0,0,.55);
-  --shadow-card:0 4px 20px rgba(0,0,0,.4);
-  --transition:.22s cubic-bezier(.4,0,.2,1);
-  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --radius:18px;
+  --radius-sm:12px;
+  --radius-lg:26px;
+  --shadow:0 16px 48px rgba(0,0,0,.6);
+  --shadow-card:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  --transition:.25s cubic-bezier(.4,0,.2,1);
+  --font:'Plus Jakarta Sans','Inter',system-ui,-apple-system,sans-serif;
+  --nav-bg:rgba(7,7,12,.78);
+  --card-solid:#14141e;
+  --glass-bg:rgba(20,20,30,.72);
+  --grid-line:rgba(255,255,255,.025);
+  --heading-grad:linear-gradient(135deg,#fff 45%,var(--accent2) 85%,var(--pink) 100%);
+  --logo-grad:linear-gradient(135deg,#fff 35%,var(--accent2) 80%,var(--pink));
 }
-html{scroll-behavior:smooth}
+[data-theme="light"]{
+  --bg:#f6f7fb;
+  --bg2:#eceef5;
+  --bg3:rgba(255,255,255,.88);
+  --surface:rgba(15,23,42,.045);
+  --surface-hover:rgba(15,23,42,.085);
+  --border:rgba(15,23,42,.09);
+  --border-bright:rgba(15,23,42,.18);
+  --text:#111827;
+  --text2:#4b5563;
+  --text3:#6b7280;
+  --accent:#6d4aff;
+  --accent2:#5b35f5;
+  --accent-glow:rgba(109,74,255,.22);
+  --shadow:0 16px 40px rgba(15,23,42,.12);
+  --shadow-card:0 8px 28px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.9);
+  --nav-bg:rgba(255,255,255,.82);
+  --card-solid:#ffffff;
+  --glass-bg:rgba(255,255,255,.88);
+  --grid-line:rgba(15,23,42,.04);
+  --heading-grad:linear-gradient(135deg,#111827 35%,#6d4aff 80%,#e11d48 100%);
+  --logo-grad:linear-gradient(135deg,#111827 35%,#6d4aff 80%,#e11d48);
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   font-family:var(--font);
-  background:var(--bg);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%,rgba(124,92,252,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 15%,rgba(240,98,146,.08) 0%,transparent 70%);
+  background-attachment:fixed;
   color:var(--text);
   min-height:100vh;
+  max-width:100vw;
+  overflow-x:hidden;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
@@ -113,11 +151,14 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 }
 .glass-card{
   background:var(--bg3);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
   border:1px solid var(--border);
   border-radius:var(--radius);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   transition:var(--transition);
 }
-.glass-card:hover{border-color:var(--border-bright);box-shadow:var(--shadow-card)}
+.glass-card:hover{border-color:var(--border-bright);box-shadow:var(--shadow-card);transform:translateY(-2px)}
 
 /* ═══════════════════════════════════════════════════════════════
    BUTTONS
@@ -128,10 +169,11 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
   transition:var(--transition);white-space:nowrap;
 }
 .btn-primary{
-  background:linear-gradient(135deg,var(--accent),var(--pink));
-  color:#fff;box-shadow:0 4px 20px var(--accent-glow);
+  background:linear-gradient(135deg,#7c5cfc 0%,#b85dfc 55%,#f06292 100%);
+  color:#fff;
+  box-shadow:0 4px 20px rgba(124,92,252,.4),inset 0 1px 0 rgba(255,255,255,.25);
 }
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--accent-glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,92,252,.55),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn-primary:active{transform:translateY(0)}
 .btn-secondary{
   background:var(--surface);border:1px solid var(--border-bright);color:var(--text);
@@ -165,17 +207,18 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
    NAVBAR
 ═══════════════════════════════════════════════════════════════ */
 #navbar{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
+  position:sticky;top:0;left:0;right:0;z-index:1000;
   display:flex;align-items:center;justify-content:space-between;
-  padding:.9rem 2rem;
-  background:rgba(10,10,15,.92);
-  backdrop-filter:blur(24px);
+  padding:.85rem 2rem;
+  background:var(--nav-bg);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
   border-bottom:1px solid var(--border);
   gap:1rem;
 }
 .nav-logo{
   font-size:1.35rem;font-weight:800;letter-spacing:-.03em;
-  background:linear-gradient(135deg,#fff 40%,var(--accent2));
+  background:var(--logo-grad);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   flex-shrink:0;cursor:pointer;
 }
@@ -183,9 +226,9 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
   flex:1;max-width:420px;position:relative;
 }
 .nav-search input{
-  width:100%;padding:.6rem 1rem .6rem 2.75rem;
+  width:100%;padding:.6rem 1.1rem .6rem 2.75rem;
   background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-sm);color:var(--text);font-size:.9rem;
+  border-radius:999px;color:var(--text);font-size:.88rem;
   transition:var(--transition);
 }
 .nav-search input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
@@ -231,7 +274,7 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 /* ═══════════════════════════════════════════════════════════════
    PAGE WRAPPER
 ═══════════════════════════════════════════════════════════════ */
-#app{padding-top:70px;min-height:100vh}
+#app{padding-top:0;min-height:100vh}
 .page{display:none;animation:fadeIn .3s ease}
 .page.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -243,8 +286,17 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 ═══════════════════════════════════════════════════════════════ */
 #hero{
   position:relative;overflow:hidden;
-  padding:5rem 0 4rem;
+  padding:5.5rem 0 4.5rem;
   background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(124,92,252,.18) 0%,transparent 70%);
+}
+#hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 75% 70% at 50% 35%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 35%,#000 30%,transparent 100%);
 }
 .hero-orb{
   position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;
@@ -255,21 +307,31 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
 .hero-content{position:relative;z-index:1;text-align:center}
 .hero-pill{
-  display:inline-flex;align-items:center;gap:.5rem;
-  padding:.35rem 1rem;border-radius:999px;
-  background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.3);
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.4rem 1.1rem;border-radius:999px;
+  background:rgba(124,92,252,.12);border:1px solid rgba(124,92,252,.35);
+  box-shadow:0 0 24px rgba(124,92,252,.2);
   font-size:.8rem;font-weight:600;color:var(--accent2);margin-bottom:1.5rem;
 }
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);
+  animation:pulseDot 2s infinite;
+}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
 .hero-title{
-  font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;
+  font-size:clamp(2.3rem,5.2vw,4rem);font-weight:800;line-height:1.1;
   letter-spacing:-.04em;margin-bottom:1.2rem;
-  background:linear-gradient(135deg,#fff 50%,var(--accent2) 100%);
+  background:var(--heading-grad);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
-.hero-sub{font-size:1.05rem;color:var(--text2);max-width:520px;margin:0 auto 2rem}
+.hero-sub{font-size:1.05rem;color:var(--text2);max-width:560px;margin:0 auto 2.2rem;line-height:1.7}
 .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .hero-stats{
-  display:flex;justify-content:center;gap:3rem;margin-top:3.5rem;
+  display:inline-flex;justify-content:center;gap:2.5rem;margin-top:3.5rem;
+  padding:1.25rem 2.5rem;border-radius:var(--radius-lg);
+  background:var(--glass-bg);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-card);
   flex-wrap:wrap;
 }
 .hero-stat-item{text-align:center}
@@ -348,7 +410,7 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 .product-badge.low{background:linear-gradient(135deg,var(--yellow),#f97316);color:#1a1a1a}
 .product-wishlist{
   position:absolute;top:.7rem;right:.7rem;z-index:1;
-  width:34px;height:34px;border-radius:50%;background:rgba(10,10,15,.75);
+  width:34px;height:34px;border-radius:50%;background:var(--glass-bg);
   display:flex;align-items:center;justify-content:center;
   opacity:0;transition:var(--transition);font-size:1rem;
 }
@@ -356,7 +418,7 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 .product-wishlist:hover{background:rgba(240,98,146,.2);color:var(--pink)}
 .product-quick-add{
   position:absolute;bottom:0;left:0;right:0;
-  padding:.65rem 1rem;background:rgba(10,10,15,.92);
+  padding:.65rem 1rem;background:var(--glass-bg);
   backdrop-filter:blur(10px);
   transform:translateY(100%);transition:var(--transition);
   display:flex;gap:.5rem;z-index:1;
@@ -508,7 +570,7 @@ input,select,textarea{font-family:inherit;color:inherit;background:none;border:n
 .auth-logo{text-align:center;margin-bottom:2rem}
 .auth-logo-text{
   font-size:1.6rem;font-weight:800;
-  background:linear-gradient(135deg,#fff 40%,var(--accent2));
+  background:var(--logo-grad);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
 .auth-title{font-size:1.4rem;font-weight:800;margin-bottom:.4rem}
@@ -775,7 +837,7 @@ footer{
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
 @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
-.footer-brand{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#fff 40%,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.75rem}
+.footer-brand{font-size:1.3rem;font-weight:800;background:var(--logo-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.75rem}
 .footer-desc{font-size:.85rem;color:var(--text2);line-height:1.7}
 .footer-col-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.85rem}
 .footer-links{display:flex;flex-direction:column;gap:.5rem}
@@ -790,8 +852,13 @@ footer{
    RESPONSIVE ADJUSTMENTS
 ═══════════════════════════════════════════════════════════════ */
 @media(max-width:768px){
-  #navbar{padding:.75rem 1rem}
-  .nav-search{max-width:none;flex:1}
+  #navbar{padding:.65rem .85rem;gap:.5rem;flex-wrap:wrap}
+  .nav-logo{font-size:1.15rem}
+  .nav-search{max-width:none;flex:1;min-width:140px}
+  .nav-actions{gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+  .nav-label-text{display:none}
+  .nav-btn{padding:.42rem .5rem}
+  .nav-pill-btn{padding:.35rem .55rem}
   .hero-title{font-size:2rem}
   .hero-stats{gap:1.5rem}
   .products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.85rem}
@@ -803,27 +870,140 @@ footer{
   .payment-options{grid-template-columns:1fr}
 }
 @media(max-width:480px){
+  #navbar{padding:.6rem .75rem;gap:.4rem}
+  .nav-logo{font-size:1.05rem}
+  .nav-actions{gap:.25rem;flex:1;justify-content:flex-end}
+  #navAuthBtns .btn-sm{padding:.35rem .6rem;font-size:.75rem}
   .hero-actions{flex-direction:column}
   .nav-search{display:none}
   .products-grid{grid-template-columns:repeat(2,1fr);gap:.6rem}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   A'DOSY SHOP MODERN FEATURES
+═══════════════════════════════════════════════════════════════ */
+.announcement-bar{
+  background:linear-gradient(90deg,rgba(124,92,252,.25),rgba(240,98,146,.25));
+  border-bottom:1px solid var(--border);
+  font-size:.78rem;color:var(--text);
+  padding:.4rem 1rem;text-align:center;
+  display:flex;justify-content:center;align-items:center;gap:.6rem;flex-wrap:wrap;
+}
+.announcement-bar strong{color:var(--accent2)}
+.nav-pill-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.8rem;font-weight:600;color:var(--text2);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:.35rem .75rem;cursor:pointer;
+  transition:var(--transition);
+}
+.nav-pill-btn:hover{background:var(--surface-hover);color:var(--text);border-color:var(--border-bright)}
+.floating-cs{
+  position:fixed;bottom:24px;right:24px;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;border-radius:999px;padding:.65rem 1.15rem;
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.84rem;font-weight:700;
+  box-shadow:0 8px 24px rgba(18,140,126,.4);
+  cursor:pointer;z-index:100;
+  transition:transform .2s,box-shadow .2s;
+}
+.floating-cs:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(18,140,126,.55)}
+.cat-card-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:2.5rem;
+}
+.cat-card{
+  background:var(--bg3);backdrop-filter:blur(16px);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.4rem 1rem;text-align:center;cursor:pointer;transition:var(--transition);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.cat-card:hover{
+  transform:translateY(-4px);border-color:var(--accent);
+  box-shadow:0 12px 28px rgba(124,92,252,.22),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.cat-card-icon{
+  font-size:1.8rem;margin:0 auto .75rem;
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(124,92,252,.15),rgba(240,98,146,.1));
+  border:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s ease;
+}
+.cat-card:hover .cat-card-icon{transform:scale(1.08)}
+.cat-card-name{font-size:.88rem;font-weight:700}
+.cat-card-sub{font-size:.72rem;color:var(--text2);margin-top:.2rem}
+.voucher-card{
+  background:var(--bg3);border:1px dashed var(--accent);border-radius:var(--radius);
+  padding:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.85rem;
+}
+.voucher-code{
+  font-family:monospace;font-size:1.1rem;font-weight:800;color:var(--accent2);
+  letter-spacing:1px;background:rgba(124,92,252,.15);padding:.25rem .6rem;border-radius:6px;
+}
+.track-step{display:flex;align-items:flex-start;gap:1rem;position:relative;padding-bottom:1.5rem}
+.track-step::before{content:'';position:absolute;left:15px;top:28px;bottom:0;width:2px;background:var(--border)}
+.track-step:last-child::before{display:none}
+.track-step.done::before{background:var(--green)}
+.track-bullet{
+  width:32px;height:32px;border-radius:50%;background:var(--surface);
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;flex-shrink:0;z-index:1;
+}
+.track-step.done .track-bullet{background:var(--green);border-color:var(--green);color:#000}
+.track-step.current .track-bullet{background:var(--accent);border-color:var(--accent2);color:#fff;box-shadow:0 0 12px var(--accent-glow)}
+.faq-item{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);
+  margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  padding:1rem 1.25rem;font-weight:700;font-size:.92rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.faq-a{
+  padding:0 1.25rem 1rem;font-size:.85rem;color:var(--text2);line-height:1.6;display:none;
+}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-toggle{transform:rotate(180deg)}
+.faq-toggle{transition:transform .2s}
 </style>
 </head>
 <body>
 
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <span>🎉 <strong>Selamat Datang di A'dosy Shop!</strong> Belanja aman, cepat &amp; bergaransi. Gunakan voucher <strong>ADOSY10</strong> untuk diskon 10%!</span>
+  <button class="nav-pill-btn" onclick="openVoucherModal()" style="padding:.2rem .6rem;font-size:.72rem">Lihat Semua Voucher 🎟️</button>
+</div>
+
 <!-- ══════════════════ NAVBAR ══════════════════ -->
 <nav id="navbar">
-  <div class="nav-logo" onclick="goPage('home')">✦ Lumiere</div>
+  <div class="nav-logo" onclick="goPage('home')">✦ A'dosy Shop</div>
 
   <div class="nav-search" id="navSearchWrap">
     <span class="nav-search-icon">🔍</span>
-    <input type="text" id="navSearch" placeholder="Cari produk..." oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter')searchProducts()"/>
+    <input type="text" id="navSearch" placeholder="Cari produk di A'dosy Shop..." oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter')searchProducts()"/>
   </div>
 
   <div class="nav-actions">
     <button class="nav-btn" onclick="goPage('catalog')" id="navCatalogBtn" title="Katalog">
       <span>🏪</span>
       <span class="nav-label-text">Katalog</span>
+    </button>
+    <button class="nav-pill-btn" onclick="openVoucherModal()" title="Voucher Promo">
+      <span>🎟️</span>
+      <span class="nav-label-text">Voucher</span>
+    </button>
+    <button class="nav-pill-btn" onclick="openTrackModal()" title="Lacak Pesanan">
+      <span>🚚</span>
+      <span class="nav-label-text">Lacak</span>
+    </button>
+    <button class="nav-btn" onclick="toggleTheme()" id="themeToggleBtn" title="Ganti Tema (Light / Dark)">
+      <span id="themeIcon">☀️</span>
+    </button>
+    <button class="nav-btn" onclick="openWishlistModal()" id="navWishlistBtn" title="Favorit">
+      <span>❤️</span>
+      <span class="badge" id="wishlistBadge" style="display:none">0</span>
     </button>
     <button class="nav-btn" onclick="toggleCart()" id="navCartBtn" title="Keranjang">
       <span>🛒</span>
@@ -851,29 +1031,72 @@ footer{
 <!-- ══════════════════ HOME ══════════════════ -->
 <div class="page active" id="pageHome">
   <section id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
     <div class="container hero-content">
-      <div class="hero-pill">✦ New Collection 2026</div>
-      <h1 class="hero-title">Belanja Lebih Cerdas,<br/>Tampil Lebih Modern</h1>
-      <p class="hero-sub">Temukan ribuan produk pilihan — fashion, elektronik, home living, dan lebih banyak lagi dengan harga terbaik.</p>
+      <div class="hero-pill"><span class="pulse-dot"></span> Official Store &bull; A'dosy Shop 2026</div>
+      <h1 class="hero-title">Belanja Eksklusif,<br/>Tampil Lebih Percaya Diri</h1>
+      <p class="hero-sub">Platform e-commerce modern dengan kurasi produk berkualitas, transaksi aman bergaransi, dan pengiriman kilat ke seluruh Indonesia.</p>
       <div class="hero-actions">
         <button class="btn btn-primary" onclick="goPage('catalog')" style="padding:.75rem 2rem;font-size:1rem">Jelajahi Katalog 🛍️</button>
-        <button class="btn btn-secondary" onclick="document.getElementById('featuredSection').scrollIntoView({behavior:'smooth'})" style="padding:.75rem 2rem;font-size:1rem">Produk Unggulan</button>
+        <button class="btn btn-secondary" onclick="openVoucherModal()" style="padding:.75rem 2rem;font-size:1rem">Klaim Voucher Diskon 🎟️</button>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat-item"><div class="hero-stat-num"><span>500+</span></div><div class="hero-stat-label">Produk Tersedia</div></div>
-        <div class="hero-stat-item"><div class="hero-stat-num"><span>10K+</span></div><div class="hero-stat-label">Pelanggan Puas</div></div>
-        <div class="hero-stat-item"><div class="hero-stat-num"><span>4.9★</span></div><div class="hero-stat-label">Rating Rata-rata</div></div>
-        <div class="hero-stat-item"><div class="hero-stat-num"><span>99%</span></div><div class="hero-stat-label">Pengiriman Tepat</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num"><span>100%</span></div><div class="hero-stat-label">Produk Original</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num"><span>15K+</span></div><div class="hero-stat-label">Pelanggan Puas</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num"><span>4.9★</span></div><div class="hero-stat-label">Rating Layanan</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num"><span>24/7</span></div><div class="hero-stat-label">Garansi &amp; Support</div></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="featuredSection">
+  <!-- Kategori Unggulan Section -->
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:.25rem">Kategori Pilihan</h2>
+          <p class="text-muted text-sm">Pilih kategori favorit Anda untuk belanja lebih cepat</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="goPage('catalog')">Semua Kategori →</button>
+      </div>
+      <div class="cat-card-grid">
+        <div class="cat-card" onclick="goCatalog('Fashion')">
+          <div class="cat-card-icon">👗</div>
+          <div class="cat-card-name">Fashion</div>
+          <div class="cat-card-sub">Pakaian &amp; Gaya</div>
+        </div>
+        <div class="cat-card" onclick="goCatalog('Electronics')">
+          <div class="cat-card-icon">💻</div>
+          <div class="cat-card-name">Elektronik</div>
+          <div class="cat-card-sub">Gadget &amp; Audio</div>
+        </div>
+        <div class="cat-card" onclick="goCatalog('Home & Living')">
+          <div class="cat-card-icon">🛋️</div>
+          <div class="cat-card-name">Home &amp; Living</div>
+          <div class="cat-card-sub">Dekorasi &amp; Rumah</div>
+        </div>
+        <div class="cat-card" onclick="goCatalog('Footwear')">
+          <div class="cat-card-icon">👟</div>
+          <div class="cat-card-name">Footwear</div>
+          <div class="cat-card-sub">Sneakers &amp; Sepatu</div>
+        </div>
+        <div class="cat-card" onclick="goCatalog('Accessories')">
+          <div class="cat-card-icon">🕶️</div>
+          <div class="cat-card-name">Aksesoris</div>
+          <div class="cat-card-sub">Tas &amp; Perlengkapan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produk Unggulan Section -->
+  <section class="section" id="featuredSection" style="padding-top:0">
     <div class="container">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.5rem">
         <div>
           <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:.25rem">Produk Unggulan</h2>
-          <p class="text-muted text-sm">Pilihan terlaris yang disukai pelanggan</p>
+          <p class="text-muted text-sm">Koleksi pilihan terbaik dari A'dosy Shop</p>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="goPage('catalog')">Lihat Semua →</button>
       </div>
@@ -883,30 +1106,72 @@ footer{
     </div>
   </section>
 
+  <!-- Keunggulan Section -->
   <section class="section" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
     <div class="container">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
         <div class="glass-card" style="padding:1.5rem;text-align:center">
           <div style="font-size:2rem;margin-bottom:.75rem">🚚</div>
           <div class="font-bold" style="margin-bottom:.35rem">Pengiriman Cepat</div>
-          <div class="text-muted text-sm">Same-day & express ke seluruh Indonesia</div>
+          <div class="text-muted text-sm">JNE REG, Express &amp; Same Day ke seluruh Indonesia</div>
         </div>
         <div class="glass-card" style="padding:1.5rem;text-align:center">
           <div style="font-size:2rem;margin-bottom:.75rem">🔒</div>
-          <div class="font-bold" style="margin-bottom:.35rem">Pembayaran Aman</div>
-          <div class="text-muted text-sm">QRIS, transfer bank, e-wallet tersedia</div>
+          <div class="font-bold" style="margin-bottom:.35rem">Pembayaran Lengkap</div>
+          <div class="text-muted text-sm">QRIS Instant, Bank VA, GoPay, OVO, Dana &amp; COD</div>
         </div>
         <div class="glass-card" style="padding:1.5rem;text-align:center">
-          <div style="font-size:2rem;margin-bottom:.75rem">↩️</div>
-          <div class="font-bold" style="margin-bottom:.35rem">Retur Mudah</div>
-          <div class="text-muted text-sm">30 hari jaminan retur tanpa ribet</div>
+          <div style="font-size:2rem;margin-bottom:.75rem">🛡️</div>
+          <div class="font-bold" style="margin-bottom:.35rem">Garansi 100% Original</div>
+          <div class="text-muted text-sm">Jaminan kualitas prima &amp; uang kembali jika tidak sesuai</div>
         </div>
         <div class="glass-card" style="padding:1.5rem;text-align:center">
           <div style="font-size:2rem;margin-bottom:.75rem">💬</div>
-          <div class="font-bold" style="margin-bottom:.35rem">CS 24/7</div>
-          <div class="text-muted text-sm">Tim support siap membantu kapan saja</div>
+          <div class="font-bold" style="margin-bottom:.35rem">CS Siaga 24/7</div>
+          <div class="text-muted text-sm">Bantuan ramah &amp; responsif via chat live kapan saja</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section">
+    <div class="container" style="max-width:800px">
+      <div class="text-center" style="margin-bottom:2rem">
+        <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:.35rem">Pertanyaan Umum (FAQ)</h2>
+        <p class="text-muted text-sm">Jawaban cepat untuk pertanyaan yang sering ditanyakan seputar A'dosy Shop</p>
+      </div>
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Bagaimana cara berbelanja di A'dosy Shop?</span><span class="faq-toggle">▼</span></div>
+          <div class="faq-a">Cukup pilih produk dari katalog, klik "Tambah ke Keranjang", buka keranjang belanja, lalu klik "Lanjut Checkout". Isi alamat pengiriman dan pilih metode pembayaran favorit Anda.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Apa saja metode pembayaran yang didukung?</span><span class="faq-toggle">▼</span></div>
+          <div class="faq-a">Kami mendukung QRIS Instant (BCA, Mandiri, BRI, BNI), Virtual Account bank nasional, E-Wallet (GoPay, OVO, Dana), Bayar di Tempat (COD), dan Kartu Kredit/Debit.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Bagaimana cara melacak pesanan saya?</span><span class="faq-toggle">▼</span></div>
+          <div class="faq-a">Anda dapat mengklik tombol "Lacak" di bilah navigasi atas, masukkan kode pesanan Anda (contoh: ADS-2026xxxx), lalu status terkini dan timeline pengiriman akan tampil otomatis.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Bagaimana cara menggunakan kode promo?</span><span class="faq-toggle">▼</span></div>
+          <div class="faq-a">Salin kode promo dari menu "Voucher" (misal: <strong>NEWUSER20</strong> atau <strong>ADOSY10</strong>), lalu masukkan ke kolom kode promo di halaman Checkout dan klik "Pakai".</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="section" style="background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--border)">
+    <div class="container" style="max-width:640px;text-align:center">
+      <div style="font-size:2.2rem;margin-bottom:.5rem">📬</div>
+      <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:.35rem">Dapatkan Promo &amp; Diskon Eksklusif</h2>
+      <p class="text-muted text-sm" style="margin-bottom:1.5rem">Berlangganan newsletter A'dosy Shop untuk info rilis produk terbaru dan voucher diskon belanja.</p>
+      <form onsubmit="handleNewsletter(event)" style="display:flex;gap:.5rem;max-width:440px;margin:0 auto">
+        <input type="email" class="form-input" placeholder="Masukkan email kamu..." required style="background:var(--bg3);border:1px solid var(--border)"/>
+        <button type="submit" class="btn btn-primary" style="white-space:nowrap">Langganan</button>
+      </form>
     </div>
   </section>
 
@@ -914,8 +1179,8 @@ footer{
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand">✦ Lumiere</div>
-          <p class="footer-desc">Platform belanja modern dengan koleksi pilihan dari brand lokal dan internasional terbaik.</p>
+          <div class="footer-brand">✦ A'dosy Shop</div>
+          <p class="footer-desc">Platform belanja modern terpercaya dengan kurasi produk pilihan terbaik, layanan profesional, dan jaminan kepuasan pelanggan.</p>
         </div>
         <div>
           <div class="footer-col-title">Belanja</div>
@@ -923,33 +1188,35 @@ footer{
             <span class="footer-link" onclick="goPage('catalog')">Semua Produk</span>
             <span class="footer-link" onclick="goCatalog('Fashion')">Fashion</span>
             <span class="footer-link" onclick="goCatalog('Electronics')">Elektronik</span>
-            <span class="footer-link" onclick="goCatalog('Home & Living')">Home & Living</span>
+            <span class="footer-link" onclick="goCatalog('Home & Living')">Home &amp; Living</span>
+            <span class="footer-link" onclick="openVoucherModal()">Voucher Promo</span>
           </div>
         </div>
         <div>
-          <div class="footer-col-title">Akun</div>
+          <div class="footer-col-title">Bantuan &amp; Akun</div>
           <div class="footer-links">
-            <span class="footer-link" onclick="goPage('profile')">Profil</span>
-            <span class="footer-link" onclick="goPage('orders')">Pesanan</span>
-            <span class="footer-link" onclick="toggleCart()">Keranjang</span>
+            <span class="footer-link" onclick="goPage('profile')">Profil Saya</span>
+            <span class="footer-link" onclick="goPage('orders')">Pesanan Saya</span>
+            <span class="footer-link" onclick="openTrackModal()">Lacak Resi</span>
+            <span class="footer-link" onclick="toggleCart()">Keranjang Belanja</span>
           </div>
         </div>
         <div>
-          <div class="footer-col-title">Info</div>
+          <div class="footer-col-title">Info &amp; Layanan</div>
           <div class="footer-links">
-            <span class="footer-link">Tentang Kami</span>
-            <span class="footer-link">Blog</span>
+            <span class="footer-link" onclick="openCsModal()">Hubungi CS (24/7)</span>
+            <span class="footer-link">Kebijakan Garansi</span>
             <span class="footer-link">Kebijakan Privasi</span>
-            <span class="footer-link">Syarat & Ketentuan</span>
+            <span class="footer-link">Syarat &amp; Ketentuan</span>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Lumiere Commerce. Dibuat dengan ❤️ di Indonesia.</span>
+        <span>© 2026 A'dosy Shop. All rights reserved. Dibuat dengan ❤️ di Indonesia.</span>
         <div class="footer-socials">
-          <div class="footer-social">𝕏</div>
-          <div class="footer-social">IG</div>
-          <div class="footer-social">TT</div>
+          <div class="footer-social" title="Twitter / X">𝕏</div>
+          <div class="footer-social" title="Instagram">IG</div>
+          <div class="footer-social" title="TikTok">TT</div>
         </div>
       </div>
     </div>
@@ -981,9 +1248,9 @@ footer{
 <div class="page" id="pageLogin">
   <div class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-logo"><div class="auth-logo-text">✦ Lumiere</div></div>
+      <div class="auth-logo"><div class="auth-logo-text">✦ A'dosy Shop</div></div>
       <h2 class="auth-title">Selamat Datang Kembali</h2>
-      <p class="auth-sub">Masuk ke akun Lumiere-mu</p>
+      <p class="auth-sub">Masuk ke akun A'dosy Shop-mu</p>
       <form class="auth-form" onsubmit="handleLogin(event)">
         <div class="form-group">
           <label class="form-label">Email</label>
@@ -997,7 +1264,7 @@ footer{
           </div>
         </div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:.82rem;color:var(--text2)">
-          <strong>Demo:</strong> admin@lumiere.id / admin123 &nbsp;|&nbsp; raka@gmail.com / user123
+          <strong>Demo:</strong> admin@adosyshop.com / admin123 &nbsp;|&nbsp; raka@gmail.com / user123
         </div>
         <button type="submit" class="btn btn-primary w-full" id="loginBtn" style="margin-top:.25rem">Masuk</button>
       </form>
@@ -1010,9 +1277,9 @@ footer{
 <div class="page" id="pageRegister">
   <div class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-logo"><div class="auth-logo-text">✦ Lumiere</div></div>
+      <div class="auth-logo"><div class="auth-logo-text">✦ A'dosy Shop</div></div>
       <h2 class="auth-title">Buat Akun Baru</h2>
-      <p class="auth-sub">Bergabung dan nikmati pengalaman belanja terbaik</p>
+      <p class="auth-sub">Bergabung dan nikmati belanja eksklusif di A'dosy Shop</p>
       <form class="auth-form" onsubmit="handleRegister(event)">
         <div class="form-group">
           <label class="form-label">Nama Lengkap</label>
@@ -1104,7 +1371,7 @@ footer{
           <div class="order-summary-items" id="ckOrderItems"></div>
           <!-- Promo -->
           <div class="promo-row" style="margin-bottom:1rem">
-            <input type="text" class="form-input" id="promoInput" placeholder="Kode promo (KEKINIAN10)" style="text-transform:uppercase"/>
+            <input type="text" class="form-input" id="promoInput" placeholder="Kode promo (ADOSY10)" style="text-transform:uppercase"/>
             <button class="btn btn-secondary btn-sm" onclick="applyPromo()" style="white-space:nowrap">Pakai</button>
           </div>
           <div id="promoMsg" style="font-size:.8rem;margin-bottom:.75rem;display:none"></div>
@@ -1126,7 +1393,7 @@ footer{
       <div class="success-icon">✅</div>
       <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:.4rem">Pembayaran Berhasil!</h2>
       <p class="text-muted text-sm">Pesananmu sedang diproses oleh tim kami</p>
-      <div class="success-code" id="successCode">LMR-20261130-001</div>
+      <div class="success-code" id="successCode">ADS-20261130-001</div>
       <div class="success-details" id="successDetails"></div>
       <div style="display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap">
         <button class="btn btn-secondary w-full" onclick="goPage('orders')">📦 Lihat Pesanan</button>
@@ -1387,7 +1654,7 @@ footer{
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
           <div class="form-group">
             <label class="form-label">SKU *</label>
-            <input type="text" class="form-input" id="pfSku" required placeholder="LMR-CAT-001"/>
+            <input type="text" class="form-input" id="pfSku" required placeholder="ADS-CAT-001"/>
           </div>
           <div class="form-group">
             <label class="form-label">Kategori *</label>
@@ -1433,13 +1700,126 @@ footer{
           <label class="form-label">Varian (pisahkan koma)</label>
           <input type="text" class="form-input" id="pfVariants" placeholder="Default, Merah - L, Hitam - M"/>
         </div>
-        <div class="modal-footer" style="padding:0;border:none;justify-content:flex-end">
-          <button type="button" class="btn btn-secondary" onclick="closeProductForm()">Batal</button>
-          <button type="submit" class="btn btn-primary" id="pfSubmitBtn">Simpan Produk</button>
+        <div class="modal-footer" style="padding:0;border:none;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="quickFillProduct()" title="Isi otomatis contoh produk">⚡ Isi Contoh Cepat</button>
+          <div style="display:flex;gap:.5rem">
+            <button type="button" class="btn btn-secondary" onclick="closeProductForm()">Batal</button>
+            <button type="submit" class="btn btn-primary" id="pfSubmitBtn">Simpan Produk</button>
+          </div>
         </div>
       </form>
     </div>
   </div>
+</div>
+
+<!-- ══════════════════ VOUCHER MODAL ══════════════════ -->
+<div class="modal-overlay" id="voucherModal" onclick="if(event.target===this)closeModal('voucherModal')">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <span class="modal-title">🎟️ Voucher &amp; Promo A'dosy Shop</span>
+      <button class="modal-close" onclick="closeModal('voucherModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-sm text-muted mb-4">Salin kode promo di bawah ini dan gunakan pada halaman Checkout untuk mendapatkan potongan harga spesial!</p>
+      <div class="voucher-card">
+        <div>
+          <div class="voucher-code">ADOSY10</div>
+          <div class="font-bold text-sm mt-2">Diskon 10% Semua Produk</div>
+          <div class="text-xs text-muted">Berlaku tanpa minimal belanja</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyPromo('ADOSY10')">Salin</button>
+      </div>
+      <div class="voucher-card">
+        <div>
+          <div class="voucher-code">NEWUSER20</div>
+          <div class="font-bold text-sm mt-2">Diskon 20% Pengguna Baru</div>
+          <div class="text-xs text-muted">Khusus pesanan pertama di A'dosy Shop</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyPromo('NEWUSER20')">Salin</button>
+      </div>
+      <div class="voucher-card">
+        <div>
+          <div class="voucher-code">ADOSY50K</div>
+          <div class="font-bold text-sm mt-2">Potongan Langsung Rp 50.000</div>
+          <div class="text-xs text-muted">Berlaku untuk semua kategori produk</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyPromo('ADOSY50K')">Salin</button>
+      </div>
+      <div class="voucher-card" style="margin-bottom:0">
+        <div>
+          <div class="voucher-code">GRATIS ONGKIR</div>
+          <div class="font-bold text-sm mt-2">Gratis Ongkos Kirim</div>
+          <div class="text-xs text-muted">Bebas biaya kirim ke seluruh Indonesia</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="copyPromo('GRATIS ONGKIR')">Salin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TRACK ORDER MODAL ══════════════════ -->
+<div class="modal-overlay" id="trackModal" onclick="if(event.target===this)closeModal('trackModal')">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <span class="modal-title">🚚 Lacak Status Pesanan</span>
+      <button class="modal-close" onclick="closeModal('trackModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="trackOrderSubmit(event)" style="display:flex;gap:.5rem;margin-bottom:1.25rem">
+        <input type="text" class="form-input" id="trackCodeInput" placeholder="Masukkan kode pesanan (cth: ADS-2026...)" required style="text-transform:uppercase"/>
+        <button type="submit" class="btn btn-primary" style="white-space:nowrap">Lacak</button>
+      </form>
+      <div id="trackResultWrap">
+        <div class="empty-state" style="padding:2rem 1rem">
+          <div style="font-size:2.5rem;margin-bottom:.5rem">📦</div>
+          <div class="text-sm text-muted">Masukkan kode pesanan Anda untuk melihat posisi dan status terkini paket Anda.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ WISHLIST MODAL ══════════════════ -->
+<div class="modal-overlay" id="wishlistModal" onclick="if(event.target===this)closeModal('wishlistModal')">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-header">
+      <span class="modal-title">❤️ Produk Favorit Saya</span>
+      <button class="modal-close" onclick="closeModal('wishlistModal')">✕</button>
+    </div>
+    <div class="modal-body" id="wishlistBody"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ CS SUPPORT MODAL ══════════════════ -->
+<div class="modal-overlay" id="csModal" onclick="if(event.target===this)closeModal('csModal')">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <span class="modal-title">💬 Customer Care A'dosy Shop</span>
+      <button class="modal-close" onclick="closeModal('csModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;padding:.5rem 0 1.25rem">
+        <div style="font-size:3rem;margin-bottom:.5rem">🎧</div>
+        <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:.3rem">Ada yang bisa kami bantu?</h3>
+        <p class="text-sm text-muted">Tim Support A'dosy Shop siap melayani Anda 24 jam setiap hari.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <a href="https://wa.me/6281200001111?text=Halo%20Admin%20A'dosy%20Shop,%20saya%20butuh%20bantuan" target="_blank" class="btn btn-primary w-full" style="background:linear-gradient(135deg,#25d366,#128c7e);justify-content:center">
+          📱 Chat via WhatsApp Official
+        </a>
+        <button class="btn btn-secondary w-full" onclick="closeModal('csModal');openTrackModal()">📦 Lacak Pesanan Saya</button>
+        <button class="btn btn-secondary w-full" onclick="closeModal('csModal');openVoucherModal()">🎟️ Cek Voucher Promo</button>
+      </div>
+      <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text3);text-align:center">
+        Email: support@adosyshop.com &bull; Telp: (021) 500-889
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating CS Button -->
+<div class="floating-cs" onclick="openCsModal()" title="Bantuan Customer Service 24/7">
+  <span>💬</span><span>Bantuan CS</span>
 </div>
 
 <!-- ══════════════════ CART DRAWER ══════════════════ -->
@@ -1478,6 +1858,7 @@ let state = {
   cart: [],
   products: [],
   orders: [],
+  wishlist: JSON.parse(localStorage.getItem('adosy_wishlist') || '[]'),
   currentProduct: null,
   productQty: 1,
   selectedVariant: '',
@@ -1550,6 +1931,7 @@ async function initApp() {
   const r = await GET('/api/auth/me').catch(() => null);
   if (r && r.success) setUser(r.user);
   updateNavAuth();
+  updateWishlistBadge();
   loadCart();
   loadFeatured();
 }
@@ -1626,10 +2008,11 @@ function togglePwd(id, btn) {
 function renderProductCard(p) {
   const discPct = disc(p.price, p.original_price);
   const badgeClass = p.badge && ['Stok Terbatas','Promo','sale'].some(x => p.badge.toLowerCase().includes(x.toLowerCase())) ? 'sale' : (p.badge && p.badge.toLowerCase().includes('new') ? 'new' : (p.badge && p.badge.toLowerCase().includes('terbatas') ? 'low' : ''));
+  const isWished = state.wishlist.some(w => w.id === p.id);
   return `<div class="product-card" onclick="openProduct(${p.id})">
     <div class="product-img-wrap">
       ${p.badge ? `<div class="product-badge ${badgeClass}">${p.badge}</div>` : (p.stock <= 5 && p.stock > 0 ? `<div class="product-badge low">Stok ${p.stock}</div>` : '')}
-      <button class="product-wishlist" onclick="event.stopPropagation();toast('Ditambah ke wishlist ♥','info')">♡</button>
+      <button class="product-wishlist" onclick="event.stopPropagation();toggleWishlist(${p.id})" title="${isWished ? 'Hapus dari favorit' : 'Tambah ke favorit'}">${isWished ? '❤️' : '♡'}</button>
       <img src="${p.image_url}" alt="${p.name}" loading="lazy"/>
       <div class="product-quick-add">
         <button class="btn btn-primary btn-sm" style="flex:1" onclick="event.stopPropagation();quickAddToCart(${p.id})">🛒 Tambah</button>
@@ -1662,7 +2045,15 @@ async function loadFeatured() {
   if (!r.success) return;
   state.products = r.products;
   const top = r.products.slice(0, 8);
-  grid.innerHTML = top.map(renderProductCard).join('');
+  grid.innerHTML = top.length ? top.map(renderProductCard).join('') : `<div class="empty-state glass-card" style="grid-column:1/-1;padding:3rem 1.5rem">
+    <div class="empty-icon" style="font-size:3rem;margin-bottom:.75rem">🛍️</div>
+    <div class="empty-title" style="font-size:1.25rem;font-weight:800">Koleksi Produk Baru Sedang Disiapkan</div>
+    <div class="empty-sub" style="max-width:480px;margin:.25rem auto 1.5rem">A'dosy Shop sedang mengkurasi produk-produk berkualitas tinggi untuk Anda. Nantikan peluncuran koleksi eksklusif kami segera!</div>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-secondary btn-sm" onclick="openVoucherModal()">🎟️ Klaim Voucher Diskon</button>
+      ${state.user?.role === 'admin' ? '<button class="btn btn-primary btn-sm" onclick="goPage(\'admin\');setTimeout(()=>switchAdminTab(\'products\',document.querySelectorAll(\'.admin-nav-item\')[1]),100)">+ Tambah Produk Pertama</button>' : ''}
+    </div>
+  </div>`;
 }
 
 const CATS = ['Semua','Fashion','Electronics','Home & Living','Footwear','Accessories'];
@@ -1689,7 +2080,26 @@ async function loadCatalog() {
   if (!r.success) return;
   state.products = r.products;
   document.getElementById('catalogCount').textContent = `${r.products.length} produk ditemukan`;
-  grid.innerHTML = r.products.length ? r.products.map(renderProductCard).join('') : `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><div class="empty-title">Produk tidak ditemukan</div><div class="empty-sub">Coba kata kunci atau filter lain</div></div>`;
+  if (r.products.length) {
+    grid.innerHTML = r.products.map(renderProductCard).join('');
+  } else if (state.catalogSearch || (state.catalogCategory && state.catalogCategory !== 'Semua')) {
+    grid.innerHTML = `<div class="empty-state glass-card" style="grid-column:1/-1;padding:3rem 1.5rem">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">Produk tidak ditemukan</div>
+      <div class="empty-sub">Coba kata kunci atau filter kategori lain.</div>
+      <button class="btn btn-secondary btn-sm mt-3" onclick="state.catalogCategory='Semua';state.catalogSearch='';document.getElementById('navSearch').value='';loadCatalog()">Reset Filter</button>
+    </div>`;
+  } else {
+    grid.innerHTML = `<div class="empty-state glass-card" style="grid-column:1/-1;padding:3.5rem 1.5rem">
+      <div class="empty-icon" style="font-size:3rem;margin-bottom:.75rem">✨</div>
+      <div class="empty-title" style="font-size:1.25rem;font-weight:800">Belum Ada Produk Tersedia</div>
+      <div class="empty-sub" style="max-width:480px;margin:.25rem auto 1.5rem">Katalog A'dosy Shop saat ini belum memiliki produk. Silakan tambahkan produk melalui Dashboard Admin atau cek voucher promo yang tersedia.</div>
+      <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-sm" onclick="openVoucherModal()">🎟️ Lihat Voucher</button>
+        ${state.user?.role === 'admin' ? '<button class="btn btn-primary btn-sm" onclick="goPage(\'admin\');setTimeout(()=>switchAdminTab(\'products\',document.querySelectorAll(\'.admin-nav-item\')[1]),100)">+ Tambah Produk Pertama</button>' : ''}
+      </div>
+    </div>`;
+  }
 }
 
 function setCatalogCat(cat, el) {
@@ -2014,15 +2424,21 @@ function loadProfile() {
   document.getElementById('profileAddressInput').value = u.address || '';
 }
 
-function updateProfile(e) {
+async function updateProfile(e) {
   e.preventDefault();
-  toast('Profil diperbarui ✅');
-  if (state.user) {
-    state.user.name = document.getElementById('profileNameInput').value;
-    state.user.phone = document.getElementById('profilePhoneInput').value;
-    state.user.address = document.getElementById('profileAddressInput').value;
+  const name = document.getElementById('profileNameInput').value.trim();
+  const phone = document.getElementById('profilePhoneInput').value.trim();
+  const address = document.getElementById('profileAddressInput').value.trim();
+  if (!name) return toast('Nama tidak boleh kosong', 'error');
+
+  const r = await PUT('/api/auth/profile', { name, phone, address });
+  if (r.success) {
+    toast('Profil berhasil diperbarui ✅');
+    state.user = r.user;
     document.getElementById('navAvatar').textContent = state.user.name.charAt(0).toUpperCase();
     document.getElementById('profileName').textContent = state.user.name;
+  } else {
+    toast(r.message || 'Gagal memperbarui profil', 'error');
   }
 }
 
@@ -2271,8 +2687,183 @@ async function deleteProduct(id, name) {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   A'DOSY SHOP EXTRA FEATURES (VOUCHER, TRACK, WISHLIST, FAQ)
+═══════════════════════════════════════════════════════════ */
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openVoucherModal() { document.getElementById('voucherModal').classList.add('open'); }
+function openTrackModal() { document.getElementById('trackModal').classList.add('open'); }
+function openCsModal() { document.getElementById('csModal').classList.add('open'); }
+
+function copyPromo(code) {
+  navigator.clipboard.writeText(code).catch(() => {});
+  toast(`Kode "${code}" berhasil disalin! Gunakan di halaman Checkout.`);
+  const promoInput = document.getElementById('promoInput');
+  if (promoInput) promoInput.value = code;
+}
+
+async function trackOrderSubmit(e) {
+  e.preventDefault();
+  const code = document.getElementById('trackCodeInput').value.trim();
+  const wrap = document.getElementById('trackResultWrap');
+  if (!code) return;
+  wrap.innerHTML = '<div class="loading-wrap" style="padding:2rem"><div class="spinner"></div></div>';
+  const r = await GET(`/api/orders/track?code=${encodeURIComponent(code)}`);
+  if (!r.success) {
+    wrap.innerHTML = `<div class="empty-state" style="padding:2rem 1rem"><div style="font-size:2rem;margin-bottom:.5rem">❌</div><div class="font-bold">Pesanan Tidak Ditemukan</div><div class="text-sm text-muted mt-1">${r.message || 'Periksa kembali kode pesanan Anda.'}</div></div>`;
+    return;
+  }
+  const o = r.order;
+  const steps = ['Diproses', 'Dikemas', 'Dikirim', 'Selesai'];
+  const curIdx = o.status === 'Dibatalkan' ? -1 : steps.indexOf(o.status);
+
+  let timelineHtml = '';
+  if (o.status === 'Dibatalkan') {
+    timelineHtml = `<div class="glass-card" style="padding:1rem;border-color:var(--red);color:var(--red);text-align:center;font-weight:700;margin-bottom:1rem">❌ Pesanan Dibatalkan</div>`;
+  } else {
+    timelineHtml = steps.map((st, idx) => {
+      const cls = idx < curIdx ? 'done' : (idx === curIdx ? 'current' : '');
+      const icon = idx < curIdx ? '✓' : (idx + 1);
+      const desc = {
+        'Diproses': 'Pembayaran diterima & pesanan sedang diverifikasi',
+        'Dikemas': 'Pesanan sedang dikemas oleh tim gudang A\'dosy Shop',
+        'Dikirim': `Paket dalam perjalanan (${o.shipping_method})`,
+        'Selesai': 'Paket telah diterima oleh pelanggan'
+      }[st];
+      return `<div class="track-step ${cls}">
+        <div class="track-bullet">${icon}</div>
+        <div>
+          <div class="font-bold text-sm">${st}</div>
+          <div class="text-xs text-muted">${desc}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  wrap.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+        <span class="font-bold" style="color:var(--accent2)">${o.order_code}</span>
+        <span class="text-xs text-muted">${new Date(o.created_at).toLocaleDateString('id-ID')}</span>
+      </div>
+      <div class="text-sm">Penerima: <strong>${o.customer_name}</strong> (${o.customer_phone})</div>
+      <div class="text-xs text-muted mt-1">Total: <strong style="color:var(--text)">${fmt(o.total_amount)}</strong> &bull; ${o.payment_method}</div>
+    </div>
+    <div style="padding:.5rem .5rem 0">${timelineHtml}</div>
+  `;
+}
+
+function toggleWishlist(id) {
+  const idx = state.wishlist.findIndex(w => w.id === id);
+  if (idx > -1) {
+    state.wishlist.splice(idx, 1);
+    toast('Dihapus dari Favorit', 'info');
+  } else {
+    const p = state.products.find(x => x.id === id);
+    if (p) {
+      state.wishlist.push({ id: p.id, name: p.name, price: p.price, image_url: p.image_url, category: p.category });
+      toast('Ditambahkan ke Favorit ❤️');
+    }
+  }
+  localStorage.setItem('adosy_wishlist', JSON.stringify(state.wishlist));
+  updateWishlistBadge();
+  // Re-render grids if active
+  if (document.getElementById('pageHome').classList.contains('active')) {
+    const grid = document.getElementById('featuredGrid');
+    if (grid && state.products.length) grid.innerHTML = state.products.slice(0, 8).map(renderProductCard).join('');
+  }
+  if (document.getElementById('pageCatalog').classList.contains('active')) {
+    const grid = document.getElementById('catalogGrid');
+    if (grid && state.products.length) grid.innerHTML = state.products.map(renderProductCard).join('');
+  }
+}
+
+function updateWishlistBadge() {
+  const badge = document.getElementById('wishlistBadge');
+  if (!badge) return;
+  const count = state.wishlist.length;
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+}
+
+function openWishlistModal() {
+  const body = document.getElementById('wishlistBody');
+  if (!state.wishlist.length) {
+    body.innerHTML = `<div class="empty-state" style="padding:2.5rem 1rem"><div style="font-size:2.5rem;margin-bottom:.5rem">🤍</div><div class="font-bold">Belum ada produk favorit</div><div class="text-sm text-muted mt-1">Klik ikon hati (♡) pada produk yang Anda suka!</div></div>`;
+  } else {
+    body.innerHTML = state.wishlist.map(w => `
+      <div style="display:flex;align-items:center;gap:1rem;padding:.75rem;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:.6rem;background:var(--surface)">
+        <img src="${w.image_url}" style="width:56px;height:56px;object-fit:cover;border-radius:8px"/>
+        <div style="flex:1;min-width:0">
+          <div class="text-xs text-accent font-bold">${w.category}</div>
+          <div class="font-bold text-sm truncate">${w.name}</div>
+          <div class="text-sm font-semibold">${fmt(w.price)}</div>
+        </div>
+        <div style="display:flex;gap:.4rem">
+          <button class="btn btn-primary btn-sm" onclick="closeModal('wishlistModal');openProduct(${w.id})">Lihat</button>
+          <button class="btn btn-ghost btn-sm" onclick="removeWishlist(${w.id})" title="Hapus">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('wishlistModal').classList.add('open');
+}
+
+function removeWishlist(id) {
+  state.wishlist = state.wishlist.filter(w => w.id !== id);
+  localStorage.setItem('adosy_wishlist', JSON.stringify(state.wishlist));
+  updateWishlistBadge();
+  openWishlistModal();
+}
+
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+
+function handleNewsletter(e) {
+  e.preventDefault();
+  e.target.reset();
+  toast('Terima kasih! Voucher diskon Rp 20.000 telah dikirim ke email Anda 📬');
+}
+
+function quickFillProduct() {
+  const rand = Math.floor(100 + Math.random() * 899);
+  document.getElementById('pfSku').value = `ADS-FSH-${rand}`;
+  document.getElementById('pfCategory').value = 'Fashion';
+  document.getElementById('pfName').value = `A'dosy Signature Oversized Tee #${rand}`;
+  document.getElementById('pfPrice').value = 189000;
+  document.getElementById('pfOrigPrice').value = 249000;
+  document.getElementById('pfStock').value = 50;
+  document.getElementById('pfBadge').value = 'New Arrival';
+  document.getElementById('pfImage').value = 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80';
+  document.getElementById('pfDesc').value = 'Kaos oversized premium berbahan cotton combed 24s dengan jahitan rapi, adem, dan potongan modern khas A\'dosy Shop.';
+  document.getElementById('pfVariants').value = 'Hitam - M, Hitam - L, Putih - M, Putih - L';
+  toast('Data contoh berhasil diisi ⚡', 'info');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THEME (LIGHT / DARK)
+═══════════════════════════════════════════════════════════ */
+function initTheme() {
+  const saved = localStorage.getItem('adosy_theme') || 'dark';
+  applyTheme(saved);
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.getElementById('themeIcon');
+  if (icon) icon.textContent = theme === 'light' ? '🌙' : '☀️';
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('adosy_theme', next);
+  applyTheme(next);
+  toast(next === 'light' ? 'Mode Terang (Light) aktif ☀️' : 'Mode Gelap (Dark) aktif 🌙', 'info');
+}
+
+/* ═══════════════════════════════════════════════════════════
    BOOT
 ═══════════════════════════════════════════════════════════ */
+initTheme();
 initApp();
 </script>
 </body>

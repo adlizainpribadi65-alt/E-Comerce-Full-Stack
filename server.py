@@ -1,10 +1,11 @@
 """
-Lumiere Commerce - Python HTTP Server (stdlib only)
+A'dosy Shop - Python HTTP Server (stdlib only)
 Endpoints:
   POST /api/auth/register
   POST /api/auth/login
   POST /api/auth/logout
   GET  /api/auth/me
+  PUT  /api/auth/profile
   GET  /api/products          ?category=&search=&sort=
   GET  /api/products/<id>
   POST /api/products           (admin)
@@ -17,6 +18,7 @@ Endpoints:
   POST /api/checkout
   GET  /api/orders             (mine, or all if admin)
   GET  /api/orders/<id>
+  GET  /api/orders/track       ?code=
   PUT  /api/orders/<id>/status (admin)
   GET  /api/admin/stats        (admin)
   GET  /api/admin/users        (admin)
@@ -43,10 +45,11 @@ import os
 PORT = int(os.environ.get("PORT", 7891))
 
 PROMO_CODES = {
-    "KEKINIAN10": {"type": "percent", "value": 10, "label": "Diskon 10%"},
-    "LUMIERE50K": {"type": "fixed", "value": 50000, "label": "Potongan Rp 50.000"},
-    "NEWUSER20": {"type": "percent", "value": 20, "label": "Diskon 20% New User"},
+    "ADOSY10": {"type": "percent", "value": 10, "label": "Diskon 10% Spesial A'dosy"},
+    "ADOSY50K": {"type": "fixed", "value": 50000, "label": "Potongan Rp 50.000"},
+    "NEWUSER20": {"type": "percent", "value": 20, "label": "Diskon 20% Pengguna Baru"},
     "GRATIS ONGKIR": {"type": "shipping", "value": 0, "label": "Gratis Ongkos Kirim"},
+    "KEKINIAN10": {"type": "percent", "value": 10, "label": "Diskon 10%"},
 }
 
 
@@ -168,6 +171,24 @@ def handle_me(handler, user):
     if not user:
         return send_error(handler, "Belum login.", 401)
     send_json(handler, {"success": True, "user": {k: v for k, v in user.items() if k != "password_hash"}})
+
+
+def handle_update_profile(handler, user):
+    if not user:
+        return send_error(handler, "Belum login.", 401)
+    data = read_body(handler)
+    name = (data.get("name") or "").strip()
+    phone = (data.get("phone") or "").strip()
+    address = (data.get("address") or "").strip()
+    if not name:
+        return send_error(handler, "Nama tidak boleh kosong.")
+    conn = get_connection()
+    conn.execute("UPDATE users SET name=?, phone=?, address=? WHERE id=?", (name, phone, address, user["id"]))
+    conn.commit()
+    updated = conn.execute("SELECT * FROM users WHERE id=?", (user["id"],)).fetchone()
+    conn.close()
+    u = {k: v for k, v in dict(updated).items() if k != "password_hash"}
+    send_json(handler, {"success": True, "user": u, "message": "Profil berhasil diperbarui."})
 
 
 # ────────────── PRODUCTS ──────────────
@@ -384,7 +405,7 @@ def handle_checkout(handler, user):
     total = subtotal + shipping_cost - discount
 
     now = datetime.now()
-    code = f"LMR-{now.strftime('%Y%m%d%H%M%S')}-{user['id']:03d}"
+    code = f"ADS-{now.strftime('%Y%m%d%H%M%S')}-{user['id']:03d}"
     conn.execute(
         """INSERT INTO orders (order_code, user_id, customer_name, customer_phone, shipping_address, shipping_method, shipping_cost, payment_method, promo_code, discount_amount, subtotal, total_amount, status, created_at)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Diproses', ?)""",
@@ -464,6 +485,25 @@ def handle_update_order_status(handler, oid, user):
     conn.commit()
     conn.close()
     send_json(handler, {"success": True, "message": f"Status diperbarui ke '{status}'."})
+
+
+def handle_track_order(handler, params):
+    code = (params.get("code") or [""])[0].strip()
+    if not code:
+        return send_error(handler, "Kode pesanan wajib diisi.")
+    conn = get_connection()
+    row = conn.execute("SELECT * FROM orders WHERE LOWER(order_code) = LOWER(?)", (code,)).fetchone()
+    if not row:
+        conn.close()
+        return send_error(handler, "Pesanan tidak ditemukan. Periksa kembali kode pesanan Anda.", 404)
+    o = dict(row)
+    items = conn.execute("SELECT product_name, category, variant, price, quantity FROM order_items WHERE order_id=?", (o["id"],)).fetchall()
+    conn.close()
+    phone = o.get("customer_phone", "")
+    masked_phone = phone[:4] + "****" + phone[-2:] if len(phone) >= 6 else phone
+    o["customer_phone"] = masked_phone
+    o["items"] = [dict(i) for i in items]
+    send_json(handler, {"success": True, "order": o})
 
 
 # ────────────── ADMIN ──────────────
@@ -624,6 +664,8 @@ class Handler(BaseHTTPRequestHandler):
             return handle_logout(self, user)
         if path == "/api/auth/me" and method == "GET":
             return handle_me(self, user)
+        if path == "/api/auth/profile" and method == "PUT":
+            return handle_update_profile(self, user)
 
         # ── PRODUCTS ──
         if path == "/api/products" and method == "GET":
@@ -663,6 +705,8 @@ class Handler(BaseHTTPRequestHandler):
             return handle_checkout(self, user)
 
         # ── ORDERS ──
+        if path == "/api/orders/track" and method == "GET":
+            return handle_track_order(self, params)
         if path == "/api/orders" and method == "GET":
             return handle_get_orders(self, user)
         if path.startswith("/api/orders/"):
@@ -707,8 +751,8 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     init_db()
     server = HTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"🚀 Lumiere Commerce berjalan di http://0.0.0.0:{PORT}")
-    print(f"   Admin login : admin@lumiere.id / admin123")
+    print(f"🚀 A'dosy Shop berjalan di http://0.0.0.0:{PORT}")
+    print(f"   Admin login : admin@adosyshop.com / admin123")
     print(f"   User login  : raka@gmail.com / user123")
     try:
         server.serve_forever()
