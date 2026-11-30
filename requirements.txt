@@ -1,0 +1,2 @@
+# Tidak ada dependencies eksternal - semua pakai Python stdlib
+# SQLite, hashlib, http.server sudah built-in di Python 3

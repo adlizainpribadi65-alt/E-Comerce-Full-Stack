@@ -39,7 +39,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from db import get_connection, hash_password, verify_password, init_db
 
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
-PORT = 7891
+import os
+PORT = int(os.environ.get("PORT", 7891))
 
 PROMO_CODES = {
     "KEKINIAN10": {"type": "percent", "value": 10, "label": "Diskon 10%"},
@@ -706,7 +707,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     init_db()
     server = HTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"🚀 Lumiere Commerce berjalan di http://localhost:{PORT}")
+    print(f"🚀 Lumiere Commerce berjalan di http://0.0.0.0:{PORT}")
     print(f"   Admin login : admin@lumiere.id / admin123")
     print(f"   User login  : raka@gmail.com / user123")
     try:
